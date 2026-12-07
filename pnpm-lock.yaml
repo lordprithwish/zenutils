@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  electron-installer-redhat@4.0.0: 8fe238a56db4de235c10dd7f02c6a523c6ac3010edcc1d547dbc5c6416b89a37
+
 importers:
 
   .:
@@ -211,9 +214,6 @@ importers:
         specifier: ^8.0.1
         version: 8.0.1
       '@electron-forge/maker-squirrel':
-        specifier: ^8.0.1
-        version: 8.0.1
-      '@electron-forge/maker-zip':
         specifier: ^8.0.1
         version: 8.0.1
       '@electron-forge/plugin-auto-unpack-natives':
@@ -295,10 +295,6 @@ packages:
 
   '@electron-forge/maker-squirrel@8.0.1':
     resolution: {integrity: sha512-V6QrJvvmX2xbITXP1+/bXYe2hkMM7BYnQ8vzVHDOca2P6pn68MZsCSewqm8wiBIBSEeYuRhrztvV8aMlJ5n5Mg==}
-    engines: {node: '>= 22.13.0'}
-
-  '@electron-forge/maker-zip@8.0.1':
-    resolution: {integrity: sha512-EyMyAMFRZTPKbe6K1HEAgnpAMC7OvR8tQ2iG/5Vd++iG2AVdFJ9usChfW72n172jk9CTfFc7L88IF8lXMYYvIQ==}
     engines: {node: '>= 22.13.0'}
 
   '@electron-forge/multi-logger@8.0.1':
@@ -1022,10 +1018,6 @@ packages:
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
-
-  cross-zip@4.1.0:
-    resolution: {integrity: sha512-1Qt5TToubejErMrV9qc5LFdBncl39W7MMx2jEE9qtMFkeOwIRhV9zF9OgeC4YSaIuE97Q9rgesYalVuz7QxNWg==}
-    engines: {node: '>=14.14'}
 
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
@@ -1862,7 +1854,7 @@ snapshots:
       '@electron-forge/maker-base': 8.0.1
       '@electron-forge/shared-types': 8.0.1
     optionalDependencies:
-      electron-installer-redhat: 4.0.0
+      electron-installer-redhat: 4.0.0(patch_hash=8fe238a56db4de235c10dd7f02c6a523c6ac3010edcc1d547dbc5c6416b89a37)
     transitivePeerDependencies:
       - supports-color
 
@@ -1873,15 +1865,6 @@ snapshots:
       '@electron-forge/shared-types': 8.0.1
     optionalDependencies:
       electron-winstaller: 5.4.4
-    transitivePeerDependencies:
-      - supports-color
-
-  '@electron-forge/maker-zip@8.0.1':
-    dependencies:
-      '@electron-forge/core-utils': 8.0.1
-      '@electron-forge/maker-base': 8.0.1
-      '@electron-forge/shared-types': 8.0.1
-      cross-zip: 4.1.0
     transitivePeerDependencies:
       - supports-color
 
@@ -2444,8 +2427,6 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
-  cross-zip@4.1.0: {}
-
   csstype@3.2.4: {}
 
   debug@2.6.9:
@@ -2487,7 +2468,7 @@ snapshots:
       - supports-color
     optional: true
 
-  electron-installer-redhat@4.0.0:
+  electron-installer-redhat@4.0.0(patch_hash=8fe238a56db4de235c10dd7f02c6a523c6ac3010edcc1d547dbc5c6416b89a37):
     dependencies:
       '@malept/cross-spawn-promise': 2.0.0
       debug: 4.4.3

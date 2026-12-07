@@ -23,30 +23,15 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-
-      - name: Inspect RPM environment
-        if: runner.os == 'Linux'
-        run: |
-          uname -a
-          rpm --version
-          rpmbuild --version
-          node --version
-          pnpm --version
-          dpkg --version
-          
+      # rpm + dpkg ship on the runner; fakeroot (needed for .deb) may not
       - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y rpm fakeroot dpkg
+        run: command -v fakeroot || (sudo apt-get update && sudo apt-get install -y fakeroot)
       - run: pnpm install --frozen-lockfile
       - run: pnpm make
       - uses: actions/upload-artifact@v4
         with:
           name: zenutils-${{ matrix.os }}
-          path: |
-            out/make/**/*.exe
-            out/make/**/*.nupkg
-            out/make/**/RELEASES
-            out/make/**/*.deb
-            out/make/**/*.rpm
+          path: out/make/**
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -57,6 +42,8 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: dist/**/*
+      # find -exec handles the space in Squirrel's "zenutils-x.y.z Setup.exe"
+      - run: find dist -type f -exec gh release create "$GITHUB_REF_NAME" {} +
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

@@ -3,3 +3,7 @@ allowBuilds:
   electron-winstaller: true
 
 nodeLinker: hoisted
+
+# ponytail: rpm >= 4.20 runs %install in BUILD/<name>-<ver>-build; drop when electron-installer-redhat fixes it
+patchedDependencies:
+  electron-installer-redhat@4.0.0: patches/electron-installer-redhat@4.0.0.patch
