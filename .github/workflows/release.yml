@@ -23,6 +23,17 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+
+      - name: Inspect RPM environment
+        if: runner.os == 'Linux'
+        run: |
+          uname -a
+          rpm --version
+          rpmbuild --version
+          node --version
+          pnpm --version
+          dpkg --version
+          
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y rpm fakeroot dpkg
       - run: pnpm install --frozen-lockfile
